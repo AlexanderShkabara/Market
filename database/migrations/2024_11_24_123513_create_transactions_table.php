@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('order_id')->index()->constrained('orders');
             $table->decimal('amount');
+            $table->decimal('transaction_price');
             $table->uuid('payment_uuid')->nullable();
             $table->timestamps();
         });

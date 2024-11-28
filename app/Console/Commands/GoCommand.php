@@ -7,7 +7,9 @@ use App\Enums\Role\RoleEnum;
 use App\Http\Requests\Client\Category\ProductIndexRequest;
 use App\Models\Category;
 use App\Models\Product;
+use App\Services\YooKassa;
 use Illuminate\Console\Command;
+use YooKassa\Client;
 
 class GoCommand extends Command
 {
@@ -30,24 +32,11 @@ class GoCommand extends Command
      */
     public function handle()
     {
-        $product = Product::find(1);
-        $clone = $product->replicate();
-        $clone->article = fake()->randomNumber(7);
-        $clone->parent_id = $product->id;
+//        $price = auth()->user()->carts_total_sum;
 
-        $clone->push();
-
-        foreach ($product->paramProducts as $paramProduct) {
-            $cloneParamProduct = $paramProduct->replicate();
-            $cloneParamProduct->product_id = $clone->id;
-            $cloneParamProduct->push();
-        }
-
-        foreach ($product->images as $image) {
-            $cloneImage = $image->replicate();
-            $cloneImage->product_id = $clone->id;
-            $cloneImage->push();
-        }
-        dd($clone->toArray());
+        $client = new YooKassa();
+        $courses = implode('-', [1, 2]);
+        $result = $client->createPayment('100.00', $courses);
+        dd(111111);
     }
 }

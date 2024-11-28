@@ -11,12 +11,12 @@
                     Итого: {{ this.$page.props.auth.user.carts_total_sum }}
                 </div>
                 <div>
-                    <a
-                        href="#"
+                    <Link
+                        :href="route('orders.transactions.store', this.order.id)"
 
                         class="inline-block py-2 px-3 bg-indigo-800 border border-indigo-900 text-center text-white">
                         Оплатить
-                    </a>
+                    </Link>
                 </div>
             </div>
         </div>
