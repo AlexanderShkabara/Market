@@ -18,7 +18,7 @@ Route::name('client.')->middleware('auth')->group(function () {
     Route::resource('/carts', CartController::class);
     Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
     Route::get('/orders/{order}/transactions/create', [OrderController::class, 'createTransaction'])->name('orders.transactions.create');
-    Route::post('/orders/{order}/transactions', [OrderController::class, 'storeTransaction'])->name('orders.transactions.storeorders.transactions.store');
+    Route::post('/orders/{order}/transactions', [OrderController::class, 'storeTransaction'])->name('orders.transactions.store');
     Route::post('/transactions/callbacks', [TransactionController::class, 'callback'])->name('transaction.callbacks');
 
 });
