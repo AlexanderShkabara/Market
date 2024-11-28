@@ -34,7 +34,7 @@ class OrderController extends Controller
         $result = $client->createPayment($price, $courses);
         Transaction::create([
             'order_id' => $order->id,
-            'price' => $price,
+            'amount' => $price,
             'transaction_price' => $result->amount->value,
             'payment_uuid' => $result->id
         ]);
