@@ -27,7 +27,7 @@ class OrderController extends Controller
 
     public function storeTransaction(Order $order)
     {
-        $price = $order->carts->sum('price');
+        $price = $order->carts->sum('total_sum');
 
         $client = new YooKassa();
         $courses = implode('-', [1, 2]);
