@@ -33,7 +33,6 @@ class OrderController extends Controller
         $courses = implode('-', [1, 2]);
         $result = $client->createPayment($price, $courses);
         Transaction::create([
-            'user_id' => auth()->id(),
             'order_id' => $order->id,
             'price' => $price,
             'transaction_price' => $result->amount->value,
