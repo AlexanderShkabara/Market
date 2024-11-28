@@ -12,7 +12,7 @@
                 </div>
                 <div>
                     <Link
-                        :href="route('orders.transactions.store', this.order.id)"
+                        :href="route('client.orders.transactions.store', this.order.id)"
 
                         class="inline-block py-2 px-3 bg-indigo-800 border border-indigo-900 text-center text-white">
                         Оплатить
