@@ -32,11 +32,6 @@ class GoCommand extends Command
      */
     public function handle()
     {
-//        $price = auth()->user()->carts_total_sum;
 
-        $client = new YooKassa();
-        $courses = implode('-', [1, 2]);
-        $result = $client->createPayment('100.00', $courses);
-        dd(111111);
     }
 }

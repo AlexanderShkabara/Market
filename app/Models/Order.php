@@ -11,9 +11,4 @@ class Order extends Model
     {
         return $this->hasMany(Cart::class);
     }
-
-    public function transactions(): HasMany
-    {
-        return $this->hasMany(Transaction::class);
-    }
 }

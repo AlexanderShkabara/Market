@@ -7,7 +7,6 @@ namespace App\Http\Controllers\Client;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Client\Cart\StoreRequest;
 use App\Http\Requests\Client\Cart\UpdateRequest;
-use App\Http\Resources\Cart\CartResource;
 use App\Http\Resources\Cart\CartWithProductAndTotalSumResource;
 use App\Http\Resources\Cart\CartWithProductResource;
 use App\Models\Cart;

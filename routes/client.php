@@ -4,7 +4,6 @@ use App\Http\Controllers\Client\CartController;
 use App\Http\Controllers\Client\CategoryController;
 use App\Http\Controllers\Client\OrderController;
 use App\Http\Controllers\Client\ProductController;
-use App\Http\Controllers\Client\TransactionController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -19,6 +18,5 @@ Route::name('client.')->middleware('auth')->group(function () {
     Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
     Route::get('/orders/{order}/transactions/create', [OrderController::class, 'createTransaction'])->name('orders.transactions.create');
     Route::post('/orders/{order}/transactions', [OrderController::class, 'storeTransaction'])->name('orders.transactions.store');
-    Route::post('/transactions/callbacks', [TransactionController::class, 'callback'])->name('transaction.callbacks');
 
 });
