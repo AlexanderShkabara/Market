@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Transaction extends Model
 {
-    public function order(): BelongsTo 
+    public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class);
     }
