@@ -30,7 +30,7 @@ class GoCommand extends Command
     {
 
         $notifyStatus = str_replace('payment.', '', 'payment.succeeded');
-        $status =  isset(StatusEnum::combine()[$notifyStatus]) ? isset(StatusEnum::values()[$notifyStatus]) : StatusEnum::CREATED->value;
+        $status =  isset(StatusEnum::combine()[$notifyStatus]) ? StatusEnum::values()[$notifyStatus]  : StatusEnum::CREATED->value;
         dd($status);
     }
 }
