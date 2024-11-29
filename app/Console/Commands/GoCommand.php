@@ -2,10 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Components\Yookassa;
-use App\Enums\Order\StatusEnum;
 use Illuminate\Console\Command;
-use YooKassa\Client;
 
 class GoCommand extends Command
 {
@@ -29,8 +26,5 @@ class GoCommand extends Command
     public function handle()
     {
 
-        $notifyStatus = str_replace('payment.', '', 'payment.succeeded');
-        $status =  isset(StatusEnum::combine()[$notifyStatus]) ? StatusEnum::values()[$notifyStatus]  : StatusEnum::CREATED->value;
-        dd($status);
     }
 }

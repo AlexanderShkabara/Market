@@ -21,4 +21,3 @@ Route::name('client.')->middleware('auth')->group(function () {
     Route::post('/orders/{order}/transactions', [OrderController::class, 'storeTransaction'])->name('orders.transactions.store');
 });
 
-Route::post('/transactions/callbacks', [TransactionController::class, 'callbacks'])->name('transactions.callbacks');
