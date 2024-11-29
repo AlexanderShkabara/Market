@@ -19,10 +19,8 @@ class TransactionController extends Controller
             $transaction = Transaction::where('payment_uuid', $requestBody['object']['id'])->first();
 
             if ($transaction) {
-                $status = isset($transactionMap[$requestBody['object']['status']])
-                    ? $transactionMap[$requestBody['object']['status']] : 4;
                 $transaction->order->update([
-                    'status' => $status,
+                    'status' => 2,
                 ]);
             }
         } catch (\Exception $exception) {
