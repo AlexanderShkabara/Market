@@ -17,9 +17,8 @@ class TransactionController extends Controller
 
         try {
             $notifyStatus = str_replace('payment.', '', $requestBody['event']);
-            $status =  isset(StatusEnum::combine()[$notifyStatus]) ? StatusEnum::values()[$notifyStatus] : StatusEnum::CREATED;
+            $status =  isset(StatusEnum::combine()[$notifyStatus]) ?  StatusEnum::combine()[$notifyStatus] : StatusEnum::CREATED->value;
             $transaction = Transaction::where('payment_uuid', $requestBody['object']['id'])->first();
-
             $transaction?->order->update([
                 'status' => $status
             ]);
