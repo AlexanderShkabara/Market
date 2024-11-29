@@ -21,7 +21,7 @@ class TransactionController extends Controller
             if ($transaction) {
                 $status = isset($transactionMap[$requestBody['object']['status']])
                     ? $transactionMap[$requestBody['object']['status']] : 4;
-                $transaction->update([
+                $transaction->order->update([
                     'status' => $status,
                 ]);
             }
