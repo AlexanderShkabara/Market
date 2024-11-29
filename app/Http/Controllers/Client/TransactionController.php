@@ -2,9 +2,14 @@
 
 namespace App\Http\Controllers\Client;
 
+use App\Enums\Order\OrderStatusEnum;
+use App\Enums\Transaction\PaymentStatusEnum;
 use App\Http\Controllers\Controller;
+use App\Models\Transaction;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use YooKassa\Model\Notification\NotificationEventType;
 
 class TransactionController extends Controller
 {
@@ -12,6 +17,24 @@ class TransactionController extends Controller
     {
         $source = file_get_contents('php://input');
         $requestBody = json_decode($source, true);
-        Log::channel('custom')->info($requestBody);
+
+        try {
+            $status = PaymentStatusEnum::valueIdMap()[$requestBody['event']] ?? PaymentStatusEnum::DEFAULT_VALUE->value;
+            $transaction = Transaction::where('payment_uuid', $requestBody['object']['id'])->first();
+
+
+            $transaction?->update([
+                'status' => $status
+            ]);
+
+            if ($status === OrderStatusEnum::SUCCESS->value) {
+                $transaction?->order->update([
+                    'status' => OrderStatusEnum::SUCCESS->value
+                ]);
+            }
+
+        } catch (Exception $e) {
+            // Обработка ошибок при неверных данных
+        }
     }
 }
