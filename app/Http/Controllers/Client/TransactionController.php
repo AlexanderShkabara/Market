@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers\Client;
 
+use App\Enums\Order\StatusEnum;
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
+use App\Models\Transaction;
+use Illuminate\Http\Response;
+use YooKassa\Model\Notification\NotificationEventType;
 
 class TransactionController extends Controller
 {
@@ -12,6 +14,20 @@ class TransactionController extends Controller
     {
         $source = file_get_contents('php://input');
         $requestBody = json_decode($source, true);
-        Log::channel('custom')->info($requestBody);
+
+        try {
+            $notifyStatus = str_replace('payment.', '', $requestBody['event']);
+            $status =  isset(StatusEnum::values()[$notifyStatus]) ? isset(StatusEnum::values()[$notifyStatus]) : StatusEnum::CREATED;
+            $transaction = Transaction::where('payment_uuid', $requestBody['object']['id'])->first();
+
+            $transaction?->order->update([
+                'status' => $status
+            ]);
+
+        } catch (\Exception $e) {
+
+        }
+
+        return response('', Response::HTTP_OK);
     }
 }

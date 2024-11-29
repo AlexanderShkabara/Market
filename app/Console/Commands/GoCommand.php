@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Components\Yookassa;
+use App\Enums\Order\StatusEnum;
 use Illuminate\Console\Command;
 use YooKassa\Client;
 
@@ -27,6 +28,6 @@ class GoCommand extends Command
      */
     public function handle()
     {
-        $payment = Yookassa::make()->storePayment();
+        dd(StatusEnum::combine());
     }
 }
