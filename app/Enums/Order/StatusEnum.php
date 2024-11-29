@@ -6,7 +6,7 @@ enum StatusEnum: int
 {
     case CREATED = 1;
     case WAITING_FOR_CAPTURE = 2;
-    case SUCCEED = 3;
+    case SUCCEEDED = 3;
     case CANCELED = 4;
 
     public static function names(): array
