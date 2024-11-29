@@ -28,6 +28,9 @@ class GoCommand extends Command
      */
     public function handle()
     {
-        dd(StatusEnum::combine());
+
+        $notifyStatus = str_replace('payment.', '', 'payment.succeeded');
+        $status =  isset(StatusEnum::combine()[$notifyStatus]) ? isset(StatusEnum::values()[$notifyStatus]) : StatusEnum::CREATED->value;
+        dd($status);
     }
 }
