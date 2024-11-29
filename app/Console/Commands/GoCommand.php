@@ -2,12 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Enums\Param\ParamFilterTypeEnum;
-use App\Enums\Role\RoleEnum;
-use App\Http\Requests\Client\Category\ProductIndexRequest;
-use App\Models\Category;
-use App\Models\Product;
-use App\Services\YooKassa;
+use App\Components\Yookassa;
 use Illuminate\Console\Command;
 use YooKassa\Client;
 
@@ -32,6 +27,6 @@ class GoCommand extends Command
      */
     public function handle()
     {
-
+        $payment = Yookassa::make()->storePayment();
     }
 }

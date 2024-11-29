@@ -11,4 +11,14 @@ class Order extends Model
     {
         return $this->hasMany(Cart::class);
     }
+
+    public function getTotalSumAttribute(): int
+    {
+        return $this->carts->sum('total_sum');
+    }
+
+    public function transaction(): HasMany
+    {
+        return $this->hasMany(Transaction::class);
+    }
 }

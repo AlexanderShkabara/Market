@@ -19,6 +19,7 @@ class OrderWithCartResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'total_sum' => $this->total_sum,
             'carts' => CartWithProductResource::collection($this->carts)->resolve()
         ];
     }

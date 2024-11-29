@@ -8,15 +8,15 @@
             </div>
             <div class="text-right">
                 <div class="mb-4">
-                    Итого: {{ this.$page.props.auth.user.carts_total_sum }}
+                    Итого: {{ order.total_sum }}
                 </div>
                 <div>
-                    <a
-                        href="#"
-
+                    <Link
+                        :href="route('client.orders.transactions.store', order.id)"
+                        method="post"
                         class="inline-block py-2 px-3 bg-indigo-800 border border-indigo-900 text-center text-white">
                         Оплатить
-                    </a>
+                    </Link>
                 </div>
             </div>
         </div>

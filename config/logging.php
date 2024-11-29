@@ -127,6 +127,12 @@ return [
             'path' => storage_path('logs/laravel.log'),
         ],
 
+        'custom' => [
+            'driver' => 'monolog',
+            'path' => storage_path('logs/custom.log'),
+            'replace_placeholders' => true,
+        ],
+
     ],
 
 ];
