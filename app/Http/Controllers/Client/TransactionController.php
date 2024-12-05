@@ -7,9 +7,6 @@ use App\Enums\Transaction\PaymentStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Models\Transaction;
 use Exception;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
-use YooKassa\Model\Notification\NotificationEventType;
 
 class TransactionController extends Controller
 {
@@ -21,7 +18,6 @@ class TransactionController extends Controller
         try {
             $status = PaymentStatusEnum::valueIdMap()[$requestBody['event']] ?? PaymentStatusEnum::DEFAULT_VALUE->value;
             $transaction = Transaction::where('payment_uuid', $requestBody['object']['id'])->first();
-
 
             $transaction?->update([
                 'status' => $status
