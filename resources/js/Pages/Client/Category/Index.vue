@@ -3,7 +3,7 @@
         <div class="w-3/4 mx-auto">
             <div class="grid grid-cols-3 gap-4">
                 <div v-for="category in categories">
-                    <Link :href="route('client.categories.products.index', category.id)">{{ category.title }}</Link>
+                    <Link :href="route('client.categories.products.index', category.id)"  class="p-4 block border-gray-200 border bg-white text-center">{{ category.title }}</Link>
                 </div>
             </div>
         </div>

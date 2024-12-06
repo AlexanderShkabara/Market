@@ -1,10 +1,10 @@
 <template>
     <div class="p-4 border border-gray-200 bg-white">
-        <Link :href="route('client.products.show', product.id)"> <h3>{{ product.title }}</h3></Link>
-        <img :src="product.preview_image_url" :alt="product.title">
-        <div class="flex items-center justify-between">
-            <p>{{ product.price }}</p>
-            <p>{{ product.old_price }}</p>
+        <Link class="mb-4" :href="route('client.products.show', product.id)"> <h3>{{ product.title }}</h3></Link>
+        <img  class="mb-4" :src="product.preview_image_url" :alt="product.title">
+        <div class="flex items-center mb-4">
+            <p :class="[product.old_price ? 'text-red-700' : '', 'mr-2']">{{ product.price }}</p>
+            <p v-if="product.old_price" class="line-through">{{ product.old_price }}</p>
         </div>
         <StoreOrUpdateCart :product="product"></StoreOrUpdateCart>
     </div>
