@@ -28,8 +28,6 @@ class CategoryMapper
     public static function productIndexAsJson(Category $category, array $data): array
     {
         $categoryTreeChildren = CategoryService::getCategoryChildren($category);
-        return [
-            'products' => ProductResource::collection(ProductService::indexByCategories($categoryTreeChildren, $data))->resolve(),
-        ];
+        return ProductResource::collection(ProductService::indexByCategories($categoryTreeChildren, $data))->resolve();
     }
 }
