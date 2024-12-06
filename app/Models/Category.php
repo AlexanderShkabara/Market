@@ -18,7 +18,8 @@ class Category extends Model
 
     public function paramProducts(): HasManyThrough
     {
-        return $this->hasManyThrough(ParamProduct::class, Product::class, 'category_id', 'product_id', 'id', 'id');
+        return $this->hasManyThrough(ParamProduct::class, Product::class, 'category_id', 'product_id', 'id', 'id')
+            ->whereRelation('product', 'parent_id', '!=', null);
     }
 
     public function children(): HasMany
