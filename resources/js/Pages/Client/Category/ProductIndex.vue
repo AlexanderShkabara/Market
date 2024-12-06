@@ -24,9 +24,6 @@
                         <div>
                             <h3 class="text-white mb-2">{{ param.title }}</h3>
                         </div>
-                        <div class="text-white">
-                            {{ this.filters.checkbox[param.id] }}
-                        </div>
                         <div>
                             <div v-for="value in param.param_values" class="mb-2 flex items-center">
                                 <input @change="setFilter(param, value)" class="mr-2" type="checkbox" :value="value"
