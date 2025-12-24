@@ -4,7 +4,6 @@
             <Link :href="route('admin.categories.create')" class="inline-block py-2 px-3 bg-sky-600 border border-sky-700 text-white">Добавить</Link>
         </div>
         <div>
-            <table class="border-collapse table-auto w-full text-sm">
                 <thead class="bg-gray-100 dark:bg-slate-800">
                     <tr>
                         <th class="border-b dark:border-slate-600 font-medium p-4 pb-3 text-slate-400 dark:text-slate-200 text-left">ID</th>

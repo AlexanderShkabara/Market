@@ -14,8 +14,11 @@ return new class extends Migration
         Schema::create('params', function (Blueprint $table) {
             $table->id();
             $table->string('title');
+            $table->string('label')->nullable();
+            $table->boolean('is_show_in_card')->default(false);
             $table->unsignedSmallInteger('filter_type');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

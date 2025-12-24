@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('title');
             $table->foreignId('parent_id')->index()->nullable()->constrained('categories');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

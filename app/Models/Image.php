@@ -7,8 +7,33 @@ use Illuminate\Support\Facades\Storage;
 
 class Image extends Model
 {
-    public function getUrlAttribute(): string
+
+    public function getUrlAttribute()
     {
         return Storage::disk('public')->url($this->path);
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//    public function getUrlAttribute(): string
+//    {
+//        return Storage::disk('public')->url($this->path);
+//    }
 }

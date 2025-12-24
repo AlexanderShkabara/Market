@@ -22,10 +22,9 @@ return new class extends Migration
             $table->unsignedBigInteger('qty');
             $table->foreignId('category_id')->index()->constrained('categories');
             $table->foreignId('product_group_id')->index()->constrained('product_groups');
-
             $table->foreignId('parent_id')->index()->nullable()->constrained('products');
-
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

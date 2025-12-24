@@ -10,27 +10,71 @@ class ParamProduct extends Model
 {
     protected $table = 'param_product';
 
+
+    //Relations
     public function param(): BelongsTo
     {
-        return  $this->belongsTo(Param::class);
+        return $this->belongsTo(Param::class);
     }
 
 
-    public function product(): BelongsTo
-    {
-        return  $this->belongsTo(Product::class);
-    }
-
+    //Getters
     public function getTitleAttribute(): string
     {
-        return  $this->param->title;
+        return $this->param->title;
     }
 
 
+    //Scopes
     public function scopeGroupedByParams(Builder $builder, Product $product): Builder
     {
-        return ParamProduct::whereHas('param', function($b) {
-            return $b->where('is_show_in_card', true);
+        return ParamProduct::whereHas('param', function ($builder) {
+            return $builder->where('is_show_in_card', true);
         })->whereIn('product_id', $product->siblingProducts->pluck('id'))->with('param');
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//    public function param(): BelongsTo
+//    {
+//        return  $this->belongsTo(Param::class);
+//    }
+//
+//
+//    public function product(): BelongsTo
+//    {
+//        return  $this->belongsTo(Product::class);
+//    }
+//
+//    public function getTitleAttribute(): string
+//    {
+//        return  $this->param->title;
+//    }
+//
+//
+//    public function scopeGroupedByParams(Builder $builder, Product $product): Builder
+//    {
+//        return ParamProduct::whereHas('param', function($b) {
+//            return $b->where('is_show_in_card', true);
+//        })->whereIn('product_id', $product->siblingProducts->pluck('id'))->with('param');
+//    }
 }

@@ -54,3 +54,11 @@ class ProductObserver
         //
     }
 }
+//        foreach ($product->images as $image) {
+//            Storage::disk('public')->delete($image->path);
+//            $image->delete();
+//        }
+//        $product->params()->detach();
+//        foreach ($product->children as $child) {
+//            $child->delete();
+//        }
